@@ -139,16 +139,12 @@ function findTypesById(PDO $db): array
  */
 function findPokemon(PDO $db, int $id): ?array
 {
-    function findAllPokemons(PDO $db): array
-{
-    $typesById = findTypesById($db);
-    $abilitiesById = findAbilitiesById($db);
+    $statement = $db->prepare('SELECT * FROM pokemon WHERE id = :id');
+    $statement->execute(['id' => $id]);
+    $row = $statement->fetch();
 
-    $pokemons = [];
-    foreach ($db->query('SELECT * FROM pokemon ORDER BY id') as $row) {
-        $pokemons[] = toPokemon($row, $typesById[$row['id']] ?? [], $abilitiesById[$row['id']] ?? []);
+    if ($row === false) {
+        return null;
     }
-    return $pokemons;
-}
-    return null;
+    return toPokemon($row, findTypesById($db)[$id] ?? [], findAbilitiesById($db)[$id] ?? []);
 }
