@@ -134,8 +134,16 @@ function normalize(text) {
  * @returns {Pokemon[]}
  */
 function getVisiblePokemons() {
-  // TODO ★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 2, section « getVisiblePokemons ».
-  return allPokemons;
+  const query = normalize(criteria.query);
+  const found = allPokemons.filter((pokemon) => normalize(pokemon.name).includes(query));
+
+  const sorted = found.slice();
+  if (criteria.sort === 'name') {
+    sorted.sort((a, b) => a.name.localeCompare(b.name, 'fr'));
+  } else {
+    sorted.sort((a, b) => a.id - b.id);
+  }
+  return sorted;
 }
 
 /** Fourni : affiche la liste selon les critères actuels. */
@@ -163,7 +171,30 @@ function refreshList() {
  *   - elles ont besoin de showDetail et de currentPokemon.
  */
 function setupList() {
-  // TODO ★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 2, section « setupList ».
+  searchInput.addEventListener('input', () => {
+    criteria.query = searchInput.value;
+    refreshList();
+  });
+
+  sortButton.addEventListener('click', () => {
+    if (criteria.sort === 'number') {
+      criteria.sort = 'name';
+      sortButton.textContent = 'A';
+      sortButton.setAttribute('aria-label', 'Trier par numéro');
+    } else {
+      criteria.sort = 'number';
+      sortButton.textContent = '#';
+      sortButton.setAttribute('aria-label', 'Trier par nom');
+    }
+    refreshList();
+  });
+
+  listElement.addEventListener('click', (event) => {
+    const card = event.target.closest('.card');
+    if (card) {
+      showDetail(Number(card.dataset.id));
+    }
+  });
   // TODO ★★★ Les flèches de la fiche : voir la spécification au-dessus de cette fonction. Indices : page de l'étape 2, section « Les flèches ».
 }
 
