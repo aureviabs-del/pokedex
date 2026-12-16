@@ -107,7 +107,8 @@ function getImage(sprites) {
  * @returns {string}
  */
 function formatHeight(decimeters) {
-  // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « formatHeight et formatWeight ».
+  const meters = decimeters / 10;
+  return meters.toLocaleString('fr-FR', { minimumFractionDigits: 1 }) + ' m';
 }
 
 /**
@@ -125,7 +126,8 @@ function formatHeight(decimeters) {
  * @returns {string}
  */
 function formatWeight(hectograms) {
-  // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « formatHeight et formatWeight ».
+  const kilos = hectograms / 10;
+  return kilos.toLocaleString('fr-FR', { minimumFractionDigits: 1 }) + ' kg';
 }
 
 /**
@@ -153,7 +155,10 @@ function formatWeight(hectograms) {
  * @returns {string}
  */
 function getDescription(descriptions) {
-  // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getDescription ».
+  const french = descriptions.filter((entry) => entry.language === 'fr');
+  const last = french.at(-1);
+  if (!last) return '';
+  return last.flavor_text.replace(/\s+/g, ' ').trim();
 }
 
 /**
